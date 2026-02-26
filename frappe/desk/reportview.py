@@ -55,6 +55,9 @@ def get_list():
 def get_count() -> int:
 	args = get_form_params()
 
+	if frappe.get_meta(args.doctype).issingle:
+		return 1
+
 	if is_virtual_doctype(args.doctype):
 		controller = get_controller(args.doctype)
 		count = controller.get_count(args)
